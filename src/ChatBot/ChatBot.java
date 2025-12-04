@@ -12,8 +12,20 @@ public class ChatBot {
         System.out.println("Please, remind me your name.");
 
         Scanner scanner = new Scanner(System.in);
-        String userName = scanner.nextLine(); // пользователь вводит: Oleh
+        String userName = scanner.nextLine();
 
         System.out.println("What a great name you have, " + userName + "!");
+        System.out.println();
+
+        System.out.println("Let me guess your age.");
+        System.out.println("Enter remainders of dividing your age by 3, 5 and 7.");
+
+        int rem3 = Integer.parseInt(scanner.nextLine());
+        int rem5 = Integer.parseInt(scanner.nextLine());
+        int rem7 = Integer.parseInt(scanner.nextLine());
+
+        int age = (rem3 * 70 + rem5 * 21 + rem7 * 15) % 105;
+
+        System.out.println("Your age is " + age + "; that's a good time to start programming!");
     }
 }
