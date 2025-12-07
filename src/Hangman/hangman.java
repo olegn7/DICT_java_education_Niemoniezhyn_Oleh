@@ -15,15 +15,42 @@ public class hangman {
         }
 
         Scanner scanner = new Scanner(System.in);
+        int attempts = 8;
 
         System.out.println("HANGMAN");
-        System.out.print("Guess the word " + hint + ": > ");
-        String guess = scanner.nextLine();
+        while (attempts > 0 && hint.toString().contains("-")) {
+            System.out.println(hint);
+            System.out.print("Input a letter: > ");
+            String input = scanner.nextLine();
 
-        if (guess.equals(secretWord)) {
+            if (input.length() != 1) {
+                System.out.println("Please input a single letter.");
+                continue;
+            }
+
+            char guess = input.charAt(0);
+            boolean found = false;
+
+            for (int i = 0; i < secretWord.length(); i++) {
+                if (secretWord.charAt(i) == guess) {
+                    hint.setCharAt(i, guess);
+                    found = true;
+                }
+            }
+
+            if (!found) {
+                System.out.println("That letter doesn't appear in the word");
+            }
+
+            attempts--;
+        }
+
+        System.out.println(hint);
+        if (!hint.toString().contains("-")) {
             System.out.println("You survived!");
         } else {
-            System.out.println("You lost!");
+            System.out.println("Thanks for playing!");
+            System.out.println("We'll see how well you did in the next stage");
         }
     }
 }
