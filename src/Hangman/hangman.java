@@ -9,10 +9,15 @@ public class hangman {
         Random random = new Random();
         String secretWord = words[random.nextInt(words.length)];
 
+        StringBuilder hint = new StringBuilder(secretWord);
+        for (int i = 2; i < secretWord.length(); i++) {
+            hint.setCharAt(i, '-');
+        }
+
         Scanner scanner = new Scanner(System.in);
 
         System.out.println("HANGMAN");
-        System.out.print("Guess the word: > ");
+        System.out.print("Guess the word " + hint + ": > ");
         String guess = scanner.nextLine();
 
         if (guess.equals(secretWord)) {
